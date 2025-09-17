@@ -1,0 +1,20 @@
+﻿@if (isVisible)
+{
+    <div class="modal-backdrop"></div>
+}
+
+<div style="background: @(isVisible ? "rgba(0,0,0,0.5)" : "rgba(0,0,0,0)")">
+    <div class="modal" style="display: @(isVisible ? "block" : "none")" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@Title</h5>
+                    <button type="button" class="btn-close" @onclick="Close"></button>
+                </div>
+                <div class="modal-body">
+                    @ChildContent
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

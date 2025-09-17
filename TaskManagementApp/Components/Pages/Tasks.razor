@@ -1,0 +1,78 @@
+﻿@page "/"
+@inject TaskManagementApp.Data.TaskManagementAppDBContext Database
+@using TaskManagementApp.Components.Forms
+@using TaskManagementApp.Data
+@using TaskManagementApp.Models
+@rendermode InteractiveServer
+
+<PageTitle>Tasks</PageTitle>
+
+<h1>Tasks</h1>
+
+<div>
+    <hr />
+    <h5>Filters:</h5>
+    <br />
+    <div class="mb-3">
+        <label>Title: </label>
+        <input @bind="text" />
+    </div>
+    <div class="mb-3">
+        <label>Status: </label>
+        <div>
+            <input type="radio" id="all" name="status" value="" @onchange="() => OnStatusSelected(null)" />
+            <label for="all">All</label>
+        </div>
+        <div>
+            <input type="radio" id="completed" name="status" value="completed" @onchange="() => OnStatusSelected(true)" />
+            <label for="completed">Completed</label>
+        </div>
+        <div>
+            <input type="radio" id="pending" name="status" value="false" @onchange="() => OnStatusSelected(false)" />
+            <label for="pending">Pending</label>
+        </div>
+    </div>
+    <div>
+        <button class="btn btn-primary" @onclick="Search">
+            Search
+        </button>
+    </div>
+    <hr />
+</div>
+
+<Modal @ref="modal" Title=@title>
+    @if (@title == "Add Task")
+    {
+        <AddTask OnTaskAdded="OnTaskFormSubmitted" />
+    }
+    else if (@title == "Update Task")
+    {
+        <UpdateTask Id="taskId" OnTaskUpdated="OnTaskFormSubmitted" @key="taskId"/>
+    }
+</Modal>
+
+<div>
+    <button class="btn btn-primary" @onclick="ShowAddTaskForm">Add New Task</button>
+</div>
+
+<div>
+    @foreach (var task in tasks)
+    {
+        <div class="card my-4">
+            <h5 class="card-header">@task.Title</h5>
+            <div class="card-body">
+                <p class="card-text">@task.Description</p>
+                <br/>
+                <p class="card-text">Status: @(@task.IsCompleted == true ? "Completed" : "Pending")</p>
+                <p class="card-text">Date Created: @task.CreatedAt</p>
+            </div>
+            <div class="card-footer text-end">
+                <button class="btn btn-primary" @onclick="() => ShowEditTaskForm(task.Id)">Edit</button>
+                <button class="btn btn-primary" @onclick="() => DeleteTask(task.Id)">Delete</button>
+                <button class="btn btn-primary" @onclick="() => ChangeStatus(task.Id)">
+                    @(@task.IsCompleted == true ? "Mark Pending" : "Mark Complete")
+                </button>
+            </div>
+        </div>
+    }
+</div>

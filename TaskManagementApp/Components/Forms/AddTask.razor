@@ -1,0 +1,21 @@
+﻿@inject TaskManagementApp.Data.TaskManagementAppDBContext Database
+@using TaskManagementApp.Models
+@rendermode InteractiveServer
+
+<div>
+    <EditForm method="post" Model="TaskEntity" OnValidSubmit="CreateTask" FormName="createtask" Enhance>
+        <DataAnnotationsValidator />
+        <ValidationSummary class="text-danger" />
+        <div class="mb-3">
+            <label for="taskTitle" class="form-label">Title: </label>
+            <InputText id="taskTitle" @bind-Value="TaskEntity.Title" maxlength="50" class="form-control"/>
+            <ValidationMessage For="() => TaskEntity.Title" class="text-danger"/>
+        </div>
+        <div class="mb-3">
+            <label for="taskDescription" class="form-label">Description: </label>
+            <InputTextArea id="taskDescription" @bind-Value="TaskEntity.Description" maxlength="450" class="form-control" />
+            <ValidationMessage For="() => TaskEntity.Description" class="text-danger" />
+        </div>
+        <button type="submit" class="btn btn-primary">Create</button>
+    </EditForm>
+</div>

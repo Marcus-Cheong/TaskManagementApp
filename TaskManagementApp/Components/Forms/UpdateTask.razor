@@ -1,0 +1,25 @@
+﻿@inject TaskManagementApp.Data.TaskManagementAppDBContext Database
+@using TaskManagementApp.Models
+@rendermode InteractiveServer
+
+<div>
+    <EditForm method="put" Model="TaskEntity" OnValidSubmit="UpdateTaskEntity" FormName="updatetask" Enhance>
+        <DataAnnotationsValidator />
+        <ValidationSummary class="text-danger" />
+        <div class="mb-3">
+            <label for="taskTitle" class="form-label">Title: </label>
+            <InputText id="taskTitle" @bind-Value="TaskEntity.Title" maxlength="50" class="form-control" />
+            <ValidationMessage For="() => TaskEntity.Title" class="text-danger"/>
+        </div>
+        <div class="mb-3">
+            <label for="taskDescription" class="form-label">Description: </label>
+            <InputTextArea id="taskDescription" @bind-Value="TaskEntity.Description" maxlength="450" class="form-control" />
+            <ValidationMessage For="() => TaskEntity.Description" class="text-danger" />
+        </div>
+        <div class="mb-3">
+            <label for="taskDescription" class="form-label">Completed: </label>
+            <InputCheckbox id="taskIsCompleted" @bind-Value="TaskEntity.IsCompleted" />
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+    </EditForm>
+</div>
