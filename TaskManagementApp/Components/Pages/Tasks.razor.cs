@@ -10,6 +10,7 @@ namespace TaskManagementApp.Components.Pages
         private int taskId = 0;
         private string text = string.Empty;
         private bool? taskStatus = null;
+        private string taskOrder = string.Empty;
 
         protected override void OnInitialized()
         {
@@ -79,6 +80,15 @@ namespace TaskManagementApp.Components.Pages
             if (taskStatus != null)
             {
                 tasks = tasks.FindAll(x => x.IsCompleted == taskStatus);
+            }
+
+            if (taskOrder == "Desc")
+            {
+                tasks = tasks.OrderByDescending(x => x.CreatedAt).ToList();
+            }
+            else
+            {
+                tasks = tasks.OrderBy(x => x.CreatedAt).ToList();
             }
         }
     }

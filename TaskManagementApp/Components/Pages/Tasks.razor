@@ -32,10 +32,15 @@
             <label for="pending">Pending</label>
         </div>
     </div>
+    <div class="w-25 mb-3">
+        <label>Order by: </label>
+        <select class="form-select w-50" @bind="taskOrder">
+            <option value="Asc">Oldest to Newest</option>
+            <option value="Desc">Newest to Oldest</option>
+        </select>
+    </div>
     <div>
-        <button class="btn btn-primary" @onclick="Search">
-            Search
-        </button>
+        <button class="btn btn-primary" @onclick="Search">Search</button>
     </div>
     <hr />
 </div>
